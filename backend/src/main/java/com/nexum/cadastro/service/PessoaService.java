@@ -23,6 +23,21 @@ public class PessoaService {
     }
 
     public Pessoa salvar(Pessoa pessoa) {
+        // Validar duplicidade de CPF/CNPJ
+        String cpfCnpjLimpo = pessoa.getCpfCnpj().replaceAll("[^0-9]", "");
+        
+        if (pessoa.getId() == null) {
+            // Novo cadastro - verifica se CPF já existe
+            if (pessoaRepository.existsByCpfCnpj(cpfCnpjLimpo)) {
+                throw new IllegalArgumentException("CPF/CNPJ já cadastrado no sistema");
+            }
+        } else {
+            // Edição - verifica se CPF já existe em outro registro
+            if (pessoaRepository.existsByCpfCnpjAndIdNot(cpfCnpjLimpo, pessoa.getId())) {
+                throw new IllegalArgumentException("CPF/CNPJ já cadastrado para outra pessoa");
+            }
+        }
+        
         return pessoaRepository.save(pessoa);
     }
 

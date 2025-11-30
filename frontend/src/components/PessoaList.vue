@@ -77,6 +77,7 @@ export default {
     };
   },
   methods: {
+    // Busca a lista de pessoas da API
     retrievePessoas() {
       PessoaService.getAll()
         .then(response => {
@@ -87,6 +88,7 @@ export default {
           console.log(e);
         });
     },
+    // Filtra a lista localmente com base na pesquisa
     filterPessoas() {
       const query = this.searchQuery.toLowerCase();
       this.filteredPessoas = this.pessoas.filter(p => 
@@ -94,10 +96,12 @@ export default {
         p.cpfCnpj.includes(query)
       );
     },
+    // Abre o modal de confirmação antes de excluir
     prepareDelete(pessoa) {
       this.pessoaToDelete = pessoa;
       this.deleteModalInstance.show();
     },
+    // Executa a exclusão após confirmação no modal
     confirmDelete() {
       if (this.pessoaToDelete) {
         PessoaService.delete(this.pessoaToDelete.id)

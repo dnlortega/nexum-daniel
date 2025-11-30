@@ -18,9 +18,9 @@
             id="nome"
             required
             v-model="pessoa.nome"
-            @input="pessoa.nome = pessoa.nome.toUpperCase()"
             name="nome"
             placeholder="Digite o nome completo"
+            @blur="validateNome"
           />
           <div v-if="errors.nome" class="invalid-feedback">{{ errors.nome }}</div>
         </div>
@@ -46,7 +46,7 @@
         <div class="form-group mb-3">
           <label for="email">E-mail *</label>
           <input
-            type="email"
+            type="text"
             class="form-control"
             :class="{ 'is-invalid': errors.email }"
             id="email"
@@ -54,19 +54,22 @@
             v-model="pessoa.email"
             name="email"
             placeholder="exemplo@email.com"
+            @blur="validateEmail"
           />
           <div v-if="errors.email" class="invalid-feedback">{{ errors.email }}</div>
         </div>
 
         <div class="form-group mb-3">
-          <label for="telefone">Telefone</label>
+          <label for="telefone">Telefone *</label>
           <input
             type="text"
             class="form-control"
             :class="{ 'is-invalid': errors.telefone }"
             id="telefone"
+            required
             v-model="pessoa.telefone"
             @input="formatTelefone"
+            @blur="validateTelefone"
             name="telefone"
             placeholder="(00) 00000-0000"
             maxlength="15"
@@ -122,45 +125,79 @@ export default {
           console.log(e);
         });
     },
-    
+
+    // Validação de Nome: Deve ter pelo menos duas palavras (Nome e Sobrenome)
+    validateNome() {
+      if (!this.pessoa.nome) {
+        this.errors.nome = "Nome é obrigatório";
+      } else if (this.pessoa.nome.trim().split(' ').length < 2) {
+        this.errors.nome = "Informe o nome e o sobrenome";
+      } else {
+        delete this.errors.nome;
+      }
+    },
+
+    // Validação de Email: Deve conter '@'
+    validateEmail() {
+      if (!this.pessoa.email) {
+        this.errors.email = "E-mail é obrigatório";
+      } else if (!this.pessoa.email.includes('@')) {
+        this.errors.email = "E-mail inválido (deve conter @)";
+      } else {
+        delete this.errors.email;
+      }
+    },
+
+    // Formatação de Telefone: (XX) XXXXX-XXXX
+    formatTelefone() {
+      let value = this.pessoa.telefone.replace(/\D/g, '');
+      if (value.length <= 10) {
+        value = value.replace(/^(\d{2})(\d)/, '($1) $2');
+        value = value.replace(/(\d{4})(\d)/, '$1-$2');
+      } else {
+        value = value.replace(/^(\d{2})(\d)/, '($1) $2');
+        value = value.replace(/(\d{5})(\d)/, '$1-$2');
+      }
+      this.pessoa.telefone = value;
+    },
+
+    // Validação de Telefone: DDD + 8 ou 9 dígitos (Total 10 ou 11 dígitos limpos)
+    validateTelefone() {
+      const cleanPhone = this.pessoa.telefone.replace(/\D/g, '');
+      if (!cleanPhone) {
+        this.errors.telefone = "Telefone é obrigatório";
+      } else if (cleanPhone.length < 10 || cleanPhone.length > 11) {
+        this.errors.telefone = "Telefone inválido (DDD + 8 ou 9 dígitos)";
+      } else {
+        delete this.errors.telefone;
+      }
+    },
+
+    // Formatação de CPF/CNPJ
     formatCpfCnpj() {
       let value = this.pessoa.cpfCnpj.replace(/\D/g, '');
-      
       if (value.length <= 11) {
-        // CPF: 000.000.000-00
         value = value.replace(/(\d{3})(\d)/, '$1.$2');
         value = value.replace(/(\d{3})(\d)/, '$1.$2');
         value = value.replace(/(\d{3})(\d{1,2})$/, '$1-$2');
       } else {
-        // CNPJ: 00.000.000/0000-00
         value = value.replace(/^(\d{2})(\d)/, '$1.$2');
         value = value.replace(/^(\d{2})\.(\d{3})(\d)/, '$1.$2.$3');
         value = value.replace(/\.(\d{3})(\d)/, '.$1/$2');
         value = value.replace(/(\d{4})(\d)/, '$1-$2');
       }
-      
       this.pessoa.cpfCnpj = value;
     },
-    
-    formatTelefone() {
-      let value = this.pessoa.telefone.replace(/\D/g, '');
-      
-      if (value.length <= 10) {
-        // (00) 0000-0000
-        value = value.replace(/^(\d{2})(\d)/, '($1) $2');
-        value = value.replace(/(\d{4})(\d)/, '$1-$2');
-      } else {
-        // (00) 00000-0000
-        value = value.replace(/^(\d{2})(\d)/, '($1) $2');
-        value = value.replace(/(\d{5})(\d)/, '$1-$2');
-      }
-      
-      this.pessoa.telefone = value;
-    },
-    
+
+    // Validação de CPF/CNPJ (Formato e Matemática)
     validateCpfCnpj() {
       const cpfCnpj = this.pessoa.cpfCnpj.replace(/\D/g, '');
       
+      if (!cpfCnpj) {
+        this.errors.cpfCnpj = "CPF/CNPJ é obrigatório";
+        return;
+      }
+
       if (cpfCnpj.length === 11) {
         if (!this.isValidCPF(cpfCnpj)) {
           this.errors.cpfCnpj = "CPF inválido";
@@ -173,25 +210,20 @@ export default {
         } else {
           delete this.errors.cpfCnpj;
         }
-      } else if (cpfCnpj.length > 0) {
+      } else {
         this.errors.cpfCnpj = "CPF deve ter 11 dígitos ou CNPJ 14 dígitos";
       }
     },
     
     isValidCPF(cpf) {
-      if (cpf.length !== 11 || /^(\d)\1{10}$/.test(cpf)) return false;
-      
+      if (/^(\d)\1{10}$/.test(cpf)) return false;
       let sum = 0;
-      for (let i = 0; i < 9; i++) {
-        sum += parseInt(cpf.charAt(i)) * (10 - i);
-      }
+      for (let i = 0; i < 9; i++) sum += parseInt(cpf.charAt(i)) * (10 - i);
       let digit1 = 11 - (sum % 11);
       if (digit1 >= 10) digit1 = 0;
       
       sum = 0;
-      for (let i = 0; i < 10; i++) {
-        sum += parseInt(cpf.charAt(i)) * (11 - i);
-      }
+      for (let i = 0; i < 10; i++) sum += parseInt(cpf.charAt(i)) * (11 - i);
       let digit2 = 11 - (sum % 11);
       if (digit2 >= 10) digit2 = 0;
       
@@ -199,30 +231,36 @@ export default {
     },
     
     isValidCNPJ(cnpj) {
-      if (cnpj.length !== 14 || /^(\d)\1{13}$/.test(cnpj)) return false;
-      
+      if (/^(\d)\1{13}$/.test(cnpj)) return false;
       const weights1 = [5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2];
       const weights2 = [6, 5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2];
       
       let sum = 0;
-      for (let i = 0; i < 12; i++) {
-        sum += parseInt(cnpj.charAt(i)) * weights1[i];
-      }
+      for (let i = 0; i < 12; i++) sum += parseInt(cnpj.charAt(i)) * weights1[i];
       let digit1 = sum % 11 < 2 ? 0 : 11 - (sum % 11);
       
       sum = 0;
-      for (let i = 0; i < 13; i++) {
-        sum += parseInt(cnpj.charAt(i)) * weights2[i];
-      }
+      for (let i = 0; i < 13; i++) sum += parseInt(cnpj.charAt(i)) * weights2[i];
       let digit2 = sum % 11 < 2 ? 0 : 11 - (sum % 11);
       
       return parseInt(cnpj.charAt(12)) === digit1 && parseInt(cnpj.charAt(13)) === digit2;
     },
-    
+
     savePessoa() {
-      this.errors = {};
-      this.errorMessage = "";
+      // Executa todas as validações antes de enviar
+      this.validateNome();
+      this.validateEmail();
+      this.validateTelefone();
+      this.validateCpfCnpj();
+
+      // Se houver erros, não envia
+      if (Object.keys(this.errors).length > 0) {
+        this.errorMessage = "Por favor, corrija os erros no formulário.";
+        return;
+      }
+
       this.loading = true;
+      this.errorMessage = "";
       
       var data = {
         nome: this.pessoa.nome,
@@ -238,7 +276,8 @@ export default {
             setTimeout(() => this.$router.push('/'), 1000);
           })
           .catch(e => {
-            this.handleError(e);
+            this.errorMessage = "Erro ao atualizar pessoa.";
+            console.log(e);
           })
           .finally(() => {
             this.loading = false;
@@ -251,28 +290,13 @@ export default {
             setTimeout(() => this.$router.push('/'), 1000);
           })
           .catch(e => {
-            this.handleError(e);
+            this.errorMessage = "Erro ao criar pessoa.";
+            console.log(e);
           })
           .finally(() => {
             this.loading = false;
           });
       }
-    },
-    
-    handleError(e) {
-      if (e.response && e.response.data) {
-        if (e.response.data.error) {
-          this.errorMessage = e.response.data.error;
-        } else if (typeof e.response.data === 'object') {
-          this.errors = e.response.data;
-          this.errorMessage = "Por favor, corrija os erros no formulário";
-        } else {
-          this.errorMessage = "Erro ao salvar dados";
-        }
-      } else {
-        this.errorMessage = "Erro de conexão com o servidor";
-      }
-      console.log(e);
     },
     
     newPessoa() {
@@ -296,10 +320,3 @@ export default {
   }
 };
 </script>
-
-<style>
-.submit-form {
-  max-width: 600px;
-  margin: auto;
-}
-</style>

@@ -10,6 +10,9 @@
           <li class="nav-item">
             <router-link to="/novo" class="nav-link">Novo Cadastro</router-link>
           </li>
+          <li class="nav-item">
+            <router-link to="/sobre" class="nav-link">Sobre</router-link>
+          </li>
         </div>
       </div>
     </nav>

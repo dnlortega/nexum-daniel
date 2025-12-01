@@ -8,7 +8,7 @@ Este projeto é uma aplicação Full Stack (SPA) para gerenciamento de pessoas, 
 - **Java 17**
 - **Spring Boot 3.2.0**
 - **Spring Data JPA**
-- **H2 Database** (Banco de dados em memória para facilidade de execução)
+- **H2 Database** (Banco de dados em memória)
 - **Maven**
 
 ### Frontend
@@ -32,11 +32,20 @@ Este projeto é uma aplicação Full Stack (SPA) para gerenciamento de pessoas, 
 
 ### 1. Backend
 
-Navegue até a pasta `backend` e execute a aplicação Spring Boot:
+Navegue até a pasta `backend`.
 
+**Opção Recomendada (Windows):**
+Utilize o script `run.bat` que configura automaticamente o `JAVA_HOME` e inicia a aplicação:
+```powershell
+cd backend
+.\run.bat
+```
+
+**Opção Padrão:**
+Utilize o Maven Wrapper incluído no projeto:
 ```bash
 cd backend
-mvn spring-boot:run
+.\mvnw spring-boot:run
 ```
 
 A API estará disponível em `http://localhost:8080`.
@@ -53,6 +62,15 @@ npm run dev
 ```
 
 A aplicação estará disponível em `http://localhost:5173` (ou outra porta indicada pelo Vite).
+
+## Solução de Problemas Comuns
+
+### Erro: Porta 8080 já está em uso
+Se ao iniciar o backend você ver o erro `Web server failed to start. Port 8080 was already in use`, significa que o servidor já está rodando em outro terminal ou em segundo plano.
+**Solução:** Feche os terminais abertos ou procure o processo Java no Gerenciador de Tarefas e encerre-o.
+
+### Erro: JAVA_HOME inválido
+Se o comando falhar informando que o `JAVA_HOME` aponta para uma pasta inexistente, use o script `run.bat` (no Windows) que corrige isso automaticamente para a sessão atual.
 
 ## Funcionalidades
 

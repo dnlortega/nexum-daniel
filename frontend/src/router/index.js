@@ -1,6 +1,7 @@
 import { createRouter, createWebHistory } from 'vue-router';
 import PessoaList from '../components/PessoaList.vue';
 import PessoaForm from '../components/PessoaForm.vue';
+import Sobre from '../components/Sobre.vue';
 
 const routes = [
     {
@@ -17,6 +18,11 @@ const routes = [
         path: '/editar/:id',
         name: 'pessoa-edit',
         component: PessoaForm
+    },
+    {
+        path: '/sobre',
+        name: 'sobre',
+        component: Sobre
     }
 ];
 

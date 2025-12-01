@@ -49,6 +49,7 @@ cd backend
 ```
 
 A API estará disponível em `http://localhost:8080`.
+O endpoint principal é `http://localhost:8080/api/pessoas`.
 O Console H2 pode ser acessado em `http://localhost:8080/h2-console` (JDBC URL: `jdbc:h2:mem:testdb`, User: `sa`, Password: `password`).
 
 ### 2. Frontend

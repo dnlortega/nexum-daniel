@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-const API_URL = 'http://localhost:8080/api/pessoas';
+const API_URL = import.meta.env.VITE_API_BASE_URL;
 
 /**
  * Classe de serviço para comunicação com a API REST de Pessoas.

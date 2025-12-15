@@ -1,95 +1,105 @@
 <template>
-  <div class="about-page container mt-4">
-    <div class="card">
-      <div class="card-body">
-        <h1 class="card-title mb-4">Cadastro de Pessoas - Desafio Nexum</h1>
+  <div class="about-page container py-5">
+    <!-- Header Section -->
+    <div class="text-center mb-5 fade-in-up">
+      <h1 class="display-4 fw-bold text-gradient">Bem-vindo ao Nexum</h1>
+      <p class="lead text-muted">Uma solução Full Stack elegante para gerenciamento de pessoas.</p>
+    </div>
+
+    <!-- Main Content Card -->
+    <div class="card shadow-lg border-0 rounded-4 overflow-hidden fade-in-up delay-100">
+      <div class="card-body p-5">
         
-        <p class="lead">
-          Este projeto é uma aplicação Full Stack (SPA) para gerenciamento de pessoas, desenvolvida como parte do desafio técnico.
-        </p>
+        <!-- Intro -->
+        <section class="mb-5">
+          <h2 class="h4 border-bottom pb-2 mb-3 text-primary">Sobre o Projeto</h2>
+          <p class="text-secondary">
+            Este sistema foi meticulosamente desenvolvido para demonstrar a integração harmoniosa entre um 
+            backend robusto em <strong>Spring Boot</strong> e um frontend dinâmico em <strong>Vue.js</strong>. 
+            O objetivo é oferecer uma experiência de usuário fluida para operações de CRUD (Criar, Ler, Atualizar, Deletar), 
+            mantendo a simplicidade e eficiência.
+          </p>
+        </section>
 
-        <hr>
-
-        <h2 class="mt-4">Tecnologias Utilizadas</h2>
-        
-        <div class="row">
-          <div class="col-md-6">
-            <h3>Backend</h3>
-            <ul>
-              <li><strong>Java 17</strong></li>
-              <li><strong>Spring Boot 3.2.0</strong></li>
-              <li><strong>Spring Data JPA</strong></li>
-              <li><strong>H2 Database</strong> (Banco de dados em memória para facilidade de execução)</li>
-              <li><strong>Maven</strong></li>
-            </ul>
+        <!-- Tech Stack -->
+        <section class="mb-5">
+          <h2 class="h4 border-bottom pb-2 mb-4 text-primary">Stack Tecnológico</h2>
+          <div class="row g-4">
+            <div class="col-md-6">
+              <div class="tech-card p-3 rounded-3 bg-light h-100 border-start border-4 border-success">
+                <h3 class="h5 text-success mb-3">Backend (API)</h3>
+                <ul class="list-unstyled mb-0">
+                  <li class="mb-2">☕ <strong>Java 17</strong> - Linguagem base</li>
+                  <li class="mb-2">🍃 <strong>Spring Boot 3.2.0</strong> - Framework robusto</li>
+                  <li class="mb-2">💾 <strong>Spring Data JPA</strong> - Persistência de dados</li>
+                  <li class="mb-0">🗄️ <strong>H2 Database</strong> - Banco em memória rápido</li>
+                </ul>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="tech-card p-3 rounded-3 bg-light h-100 border-start border-4 border-info">
+                <h3 class="h5 text-info mb-3">Frontend (UI)</h3>
+                <ul class="list-unstyled mb-0">
+                  <li class="mb-2">🟢 <strong>Vue.js 3</strong> - Framework reativo</li>
+                  <li class="mb-2">🎨 <strong>Bootstrap 5</strong> - Estilização moderna</li>
+                  <li class="mb-2">🛣️ <strong>Vue Router</strong> - Navegação SPA</li>
+                  <li class="mb-0">🔌 <strong>Axios</strong> - Comunicação HTTP</li>
+                </ul>
+              </div>
+            </div>
           </div>
-          <div class="col-md-6">
-            <h3>Frontend</h3>
-            <ul>
-              <li><strong>Vue.js 3</strong></li>
-              <li><strong>Bootstrap 5</strong></li>
-              <li><strong>Vue Router</strong></li>
-              <li><strong>Axios</strong></li>
-            </ul>
+        </section>
+
+        <!-- Structure Info -->
+        <section class="mb-5">
+          <h2 class="h4 border-bottom pb-2 mb-3 text-primary">Arquitetura</h2>
+          <div class="d-flex gap-3 flex-wrap">
+            <span class="badge bg-secondary p-2">📂 backend/ (API Spring)</span>
+            <span class="badge bg-secondary p-2">📂 frontend/ (Vue.js App)</span>
           </div>
+        </section>
+
+        <!-- Access Info -->
+        <section class="mb-5">
+          <h2 class="h4 border-bottom pb-2 mb-4 text-primary">Acesso Rápido</h2>
+          
+          <div class="row g-3">
+             <div class="col-lg-6">
+                <div class="access-card bg-dark text-white p-4 rounded-3 h-100">
+                   <h5 class="text-warning mb-3">🖥️ Backend & API</h5>
+                   <p class="small text-white-50">Documentação e Console do Banco de Dados</p>
+                   <div class="d-grid gap-2">
+                      <a href="http://localhost:8080/api/pessoas" target="_blank" class="btn btn-outline-light btn-sm text-start">
+                        🔗 API Endpoint (JSON)
+                      </a>
+                      <a href="http://localhost:8080/h2-console" target="_blank" class="btn btn-outline-light btn-sm text-start">
+                        🗄️ H2 Console
+                      </a>
+                   </div>
+                   <div class="mt-3 p-2 bg-black rounded border border-secondary text-monospace small">
+                      <div class="d-flex justify-content-between"><span>JDBC URL:</span> <span class="text-info">jdbc:h2:mem:testdb</span></div>
+                      <div class="d-flex justify-content-between"><span>User:</span> <span class="text-info">sa</span></div>
+                      <div class="d-flex justify-content-between"><span>Pass:</span> <span class="text-info">password</span></div>
+                   </div>
+                </div>
+             </div>
+
+             <div class="col-lg-6">
+                <div class="access-card bg-primary text-white p-4 rounded-3 h-100">
+                   <h5 class="text-white mb-3">🎨 Frontend</h5>
+                   <p class="small text-white-50">Interface do Usuário</p>
+                   <p>A aplicação roda nativamente na porta fornecida pelo Vite (geralmente 5173).</p>
+                   <a href="/" class="btn btn-light w-100 fw-bold mt-auto">Ir para Início</a>
+                </div>
+             </div>
+          </div>
+        </section>
+
+        <!-- Footer -->
+        <div class="text-center pt-4 border-top">
+          <p class="mb-0 text-muted small">Desenvolvido com ❤️ por <strong>Daniel Ortega Pereira</strong></p>
         </div>
 
-        <h2 class="mt-4">Estrutura do Projeto</h2>
-        <ul>
-          <li><code>backend/</code>: Código fonte da API Spring Boot.</li>
-          <li><code>frontend/</code>: Código fonte da aplicação Vue.js.</li>
-        </ul>
-
-        <h2 class="mt-4">Pré-requisitos</h2>
-        <ul>
-          <li>Java JDK 17 ou superior</li>
-          <li>Maven 3.6+</li>
-          <li>Node.js 18+ e npm</li>
-        </ul>
-
-        <h2 class="mt-4">Como Executar</h2>
-
-        <div class="alert alert-info">
-          <h4>1. Backend</h4>
-          <p>Navegue até a pasta <code>backend</code> e execute a aplicação Spring Boot:</p>
-          <pre class="bg-dark text-white p-3 rounded"><code>cd backend
-mvn spring-boot:run</code></pre>
-          <p>
-            A API estará disponível em: <a href="http://localhost:8080" target="_blank">http://localhost:8080</a>
-          </p>
-          <p>
-            O Console H2 pode ser acessado em: <a href="http://localhost:8080/h2-console" target="_blank">http://localhost:8080/h2-console</a>
-          </p>
-          <ul>
-            <li><strong>JDBC URL:</strong> <code>jdbc:h2:mem:testdb</code></li>
-            <li><strong>User:</strong> <code>sa</code></li>
-            <li><strong>Password:</strong> <code>password</code></li>
-          </ul>
-        </div>
-
-        <div class="alert alert-secondary">
-          <h4>2. Frontend</h4>
-          <p>Em um novo terminal, navegue até a pasta <code>frontend</code>, instale as dependências e inicie o servidor de desenvolvimento:</p>
-          <pre class="bg-dark text-white p-3 rounded"><code>cd frontend
-npm install
-npm run dev</code></pre>
-          <p>
-            A aplicação estará disponível em: <a href="http://localhost:5173" target="_blank">http://localhost:5173</a> (ou outra porta indicada pelo Vite).
-          </p>
-        </div>
-
-        <h2 class="mt-4">Funcionalidades</h2>
-        <ol>
-          <li><strong>Listagem</strong>: Visualização de todas as pessoas cadastradas com opções de filtragem por Nome ou CPF.</li>
-          <li><strong>Cadastro</strong>: Formulário para adicionar novas pessoas com validação de campos obrigatórios.</li>
-          <li><strong>Edição</strong>: Atualização de dados de pessoas existentes.</li>
-          <li><strong>Exclusão</strong>: Remoção de registros com confirmação via modal.</li>
-        </ol>
-
-        <hr>
-
-        <h2 class="mt-4">Autor</h2>
-        <p>Desenvolvido por <strong>Daniel Ortega Pereira</strong></p>
       </div>
     </div>
   </div>
@@ -102,10 +112,40 @@ export default {
 </script>
 
 <style scoped>
-.about-page {
-  max-width: 900px;
+.text-gradient {
+  background: linear-gradient(45deg, #2c3e50, #3498db);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
-pre {
-  margin-bottom: 1rem;
+
+.text-monospace {
+  font-family: 'Courier New', Courier, monospace;
+}
+
+.tech-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.tech-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+/* Animation Utilities */
+.fade-in-up {
+  animation: fadeInUp 0.8s ease-out forwards;
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.delay-100 {
+  animation-delay: 0.2s;
+}
+
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 </style>
